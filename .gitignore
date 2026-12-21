@@ -1,0 +1,21 @@
+# Third-party cloned repository
+FlameGraph/
+
+# Compiled build artifacts
+*.o
+*.skel.h
+src/loader
+xdp_drop.o
+
+# Standalone scratch file
+xdp_drop.c
+
+# Large raw perf recordings
+results/perf_*.data
+results/perf.data*
+*.data.old
+
+# Python cache / editor clutter
+__pycache__/
+*.pyc
+.DS_Store
