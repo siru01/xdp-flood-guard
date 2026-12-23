@@ -36,3 +36,17 @@ Flame graphs generated with Brendan Gregg's [FlameGraph](https://github.com/bren
 make
 sudo ip netns exec victim ./src/loader veth-vic 10.0.0.1
 ```
+
+## Controlled Equal-Load Test (600,000 TCP SYN @ 40,000 pps, 15.0 s Exact)
+
+To eliminate single-core `hping3 --flood` rate drift between runs, `scripts/fixed_syn_sender.c` sends **600,000 TCP SYN packets at 40,000 pps** (0 failed, 15.000 s exact) to both filters while `mpstat` and `ping` run in parallel.
+
+| Filter | Sent / Dropped | Rate | Client p99 Latency | Client Avg RTT | Victim CPU 1 `%soft` | Victim CPU 1 `%idle` |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `nftables` (`inet`) | 600,000 / 600,000 | 40,000 pps | 0.710 ms | 0.141 ms | 28.02% | 69.90% |
+| `XDP_DROP` (SKB) | 600,000 / 600,000 | 40,000 pps | 0.447 ms | 0.125 ms | 24.69% | 74.06% |
+
+- **200/200 legitimate pings received (0% loss)** in both runs.
+- Even in generic SKB mode on VirtualBox `veth`, `XDP_DROP` cut **client `p99` latency by ~37%** (`0.710 ms` -> `0.447 ms`) and **victim CPU 1 `%soft` by ~11.9%** (`28.02%` -> `24.69%`).
+
+![Equal-Load Benchmark Charts](results/benchmark_equal_charts.png)

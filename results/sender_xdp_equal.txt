@@ -1,0 +1,1 @@
+Sent: 600000 packets | Failed: 0 | Elapsed: 15.000 s | Actual rate: 40000 pps

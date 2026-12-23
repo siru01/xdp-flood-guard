@@ -1,0 +1,6 @@
+table inet flood_test {
+	chain input {
+		type filter hook input priority filter; policy accept;
+		ip saddr 10.0.0.1 counter packets 600000 bytes 24000000 drop
+	}
+}

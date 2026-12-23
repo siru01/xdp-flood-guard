@@ -1,0 +1,22 @@
+XDP attached to veth-vic (SKB mode). Press Ctrl+C to stop.
+Blocking IP: 10.0.0.1
+PASS: 1 (1/s) | DROP: 796 (795/s)
+PASS: 15 (14/s) | DROP: 40996 (40006/s)
+PASS: 34 (19/s) | DROP: 81020 (40000/s)
+PASS: 53 (19/s) | DROP: 121116 (40000/s)
+PASS: 72 (19/s) | DROP: 161158 (39992/s)
+PASS: 90 (18/s) | DROP: 201319 (40001/s)
+PASS: 109 (19/s) | DROP: 241906 (40000/s)
+PASS: 125 (16/s) | DROP: 281929 (40007/s)
+PASS: 141 (16/s) | DROP: 322381 (40001/s)
+PASS: 158 (17/s) | DROP: 363038 (39994/s)
+PASS: 175 (17/s) | DROP: 404066 (40005/s)
+PASS: 194 (19/s) | DROP: 444269 (39998/s)
+PASS: 200 (6/s) | DROP: 484832 (40000/s)
+PASS: 200 (0/s) | DROP: 525872 (40002/s)
+PASS: 200 (0/s) | DROP: 565897 (40005/s)
+PASS: 200 (0/s) | DROP: 600000 (33843/s)
+PASS: 200 (0/s) | DROP: 600000 (0/s)
+PASS: 200 (0/s) | DROP: 600000 (0/s)
+
+Detached cleanly.
